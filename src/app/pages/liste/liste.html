@@ -1,0 +1,7 @@
+<h2>Événements</h2>
+@for (e of evenements(); track e.id) {
+  <article>
+    <h3>{{ e.titre }}</h3>
+    <p>{{ e.club }} · {{ e.lieu }}</p>
+  </article>
+}
