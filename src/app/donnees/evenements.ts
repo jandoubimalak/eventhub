@@ -1,0 +1,12 @@
+import { Evenement } from '../modeles/evenement';
+
+export const EVENEMENTS: Evenement[] = [
+  { id: 1, titre: 'Initiation à Arduino', description: 'Atelier pratique pour découvrir Arduino et ses capteurs.', categorie: 'atelier', club: 'Club Robotique', date: new Date('2027-01-16T14:00'), lieu: 'Labo 3', capacite: 20, placesReservees: 8, gratuit: true },
+  { id: 2, titre: 'Créer sa startup', description: 'Conférence pour passer d’une idée à un premier produit.', categorie: 'conference', club: 'Club Entrepreneuriat', date: new Date('2027-01-20T10:00'), lieu: 'Amphi A', capacite: 100, placesReservees: 97, gratuit: true },
+  { id: 3, titre: 'Tournoi de football', description: 'Compétition inter-classes par équipes de sept joueurs.', categorie: 'competition', club: 'Club Sport', date: new Date('2027-02-06T09:00'), lieu: 'Stade municipal', capacite: 56, placesReservees: 56, gratuit: false },
+  { id: 4, titre: 'Sortie à Zaghouan', description: 'Randonnée guidée et visite du temple des eaux.', categorie: 'sortie', club: 'Club Sport', date: new Date('2027-02-14T08:00'), lieu: 'Zaghouan', capacite: 30, placesReservees: 29, gratuit: false },
+  { id: 5, titre: 'Atelier Git et GitHub', description: 'Apprendre les branches, les commits et le travail en équipe.', categorie: 'atelier', club: 'Club Informatique', date: new Date('2026-11-20T14:00'), lieu: 'Salle 12', capacite: 25, placesReservees: 18, gratuit: true },
+  { id: 6, titre: 'Hackathon IA', description: 'Vingt-quatre heures pour réaliser un prototype avec l’IA.', categorie: 'competition', club: 'Club Informatique', date: new Date('2027-03-06T09:00'), lieu: 'Bibliothèque', capacite: 60, placesReservees: 35, gratuit: false },
+  { id: 7, titre: 'Conférence cybersécurité', description: 'Les bonnes pratiques pour protéger ses comptes et applications.', categorie: 'conference', club: 'Club Informatique', date: new Date('2027-01-27T15:00'), lieu: 'Amphi B', capacite: 80, placesReservees: 12, gratuit: true },
+  { id: 8, titre: 'Visite dune usine robotisée', description: 'Découverte des robots industriels sur une chaîne de production.', categorie: 'sortie', club: 'Club Robotique', date: new Date('2027-03-18T08:30'), lieu: 'Ben Arous', capacite: 40, placesReservees: 22, gratuit: false },
+];
