@@ -1,7 +1,8 @@
 <h2>Événements</h2>
+<p>Favoris : {{ nbFavoris() }}</p>
+
 @for (e of evenements(); track e.id) {
-  <article>
-    <h3>{{ e.titre }}</h3>
-    <p>{{ e.club }} · {{ e.lieu }}</p>
-  </article>
+  <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" />
+} @empty {
+  <p>Aucun événement ne correspond à votre recherche</p>
 }
