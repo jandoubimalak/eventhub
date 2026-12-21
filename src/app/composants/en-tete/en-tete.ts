@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Session } from '../../services/session';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -7,4 +8,12 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './en-tete.css',
   templateUrl: './en-tete.html',
 })
-export class EnTete {}
+export class EnTete {
+  protected readonly session = inject(Session);
+  private readonly router = inject(Router);
+
+  protected deconnecter(): void {
+    this.session.deconnecter();
+    this.router.navigateByUrl('/evenements');
+  }
+}

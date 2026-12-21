@@ -1,0 +1,31 @@
+<h2>Connexion</h2>
+
+<form [formGroup]="formulaire" (ngSubmit)="soumettre()">
+  <div>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" formControlName="email" />
+    @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
+      <p class="erreur">
+        @if (formulaire.controls.email.hasError('required')) {
+          L'e-mail est obligatoire.
+        } @else {
+          L'e-mail n'est pas valide.
+        }
+      </p>
+    }
+  </div>
+
+  <div>
+    <label for="mdp">Mot de passe</label>
+    <input id="mdp" type="password" formControlName="motDePasse" />
+    @if (formulaire.controls.motDePasse.touched && formulaire.controls.motDePasse.invalid) {
+      <p class="erreur">Le mot de passe est obligatoire.</p>
+    }
+  </div>
+
+  @if (erreur()) {
+    <p class="erreur">E-mail ou mot de passe incorrect.</p>
+  }
+
+  <button type="submit">Se connecter</button>
+</form>
