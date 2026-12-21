@@ -3,8 +3,9 @@ import { Component, computed, input, output } from '@angular/core';
 import { Evenement } from '../../modeles/evenement';
 import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 import { EtatPlaces } from '../../pipes/etat-places';
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [DatePipe, BadgeCategorie, EtatPlaces],
+  imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlaces],
   selector: 'app-carte-evenement',
   styleUrl: './carte-evenement.css',
   templateUrl: './carte-evenement.html',
