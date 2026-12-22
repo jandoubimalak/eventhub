@@ -4,7 +4,7 @@
     <a routerLink="/evenements" routerLinkActive="actif">Événements</a>
 
     @if (session.connecte()) {
-      <a routerLink="/mes-reservations" routerLinkActive="actif">Mes réservations</a>
+     <a routerLink="/mes-reservations" routerLinkActive="actif">Mes réservations ({{ reservations.nombre() }})</a>
     }
     @if (session.role() === 'organisateur') {
       <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a>

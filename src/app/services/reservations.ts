@@ -37,4 +37,12 @@ export class Reservations {
     this._liste.update((liste) => [...liste, reservation]);
     this.evenements.ajouterPlaces(evenementId, nbPlaces);
   }
+    annuler(id: number): void {
+    const reservation = this._liste().find((r) => r.id === id);
+    if (!reservation) {
+      return;
+    }
+    this._liste.update((liste) => liste.filter((r) => r.id !== id));
+    this.evenements.ajouterPlaces(reservation.evenementId, -reservation.nbPlaces);
+  }
 }

@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Reservations } from '../../services/reservations';
 import { Session } from '../../services/session';
 
 @Component({
@@ -10,6 +11,7 @@ import { Session } from '../../services/session';
 })
 export class EnTete {
   protected readonly session = inject(Session);
+  protected readonly reservations = inject(Reservations);
   private readonly router = inject(Router);
 
   protected deconnecter(): void {
