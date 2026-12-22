@@ -19,8 +19,10 @@
   </select>
 </div>
 
-@for (e of evenements() | filtreEvenements: recherche() : categorie() | triEvenements: tri(); track e.id) {
-  <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" />
-} @empty {
-  <p>Aucun événement ne correspond à votre recherche</p>
-}
+<div class="grille">
+  @for (e of evenements() | filtreEvenements: recherche() : categorie() | triEvenements: tri(); track e.id) {
+    <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" />
+  } @empty {
+    <p>Aucun événement ne correspond à votre recherche</p>
+  }
+</div>

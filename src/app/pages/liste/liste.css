@@ -4,3 +4,9 @@
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}

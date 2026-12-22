@@ -1,0 +1,7 @@
+footer {
+  text-align: center;
+  padding: 16px;
+  color: #6b7280;
+  border-top: 1px solid var(--couleur-bordure);
+  margin-top: 24px;
+}
