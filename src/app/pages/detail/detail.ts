@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { BadgeCategorie } from '../../composants/badge-categorie/badge-categorie';
 import { EtatPlaces } from '../../pipes/etat-places';
 import { Evenements } from '../../services/evenements';
-
+import { Reservations } from '../../services/reservations'; ;
 @Component({
   imports: [DatePipe, RouterLink, BadgeCategorie, EtatPlaces],
   selector: 'app-detail',
@@ -13,7 +13,7 @@ import { Evenements } from '../../services/evenements';
 })
 export class Detail {
   private readonly service = inject(Evenements);
-
+  private readonly reservations = inject(Reservations);
   readonly id = input<string>();
 
   protected readonly evenement = computed(() => this.service.trouver(Number(this.id())));
@@ -25,4 +25,7 @@ export class Detail {
     const e = this.evenement();
     return e ? e.date < new Date() : false;
   });
+  protected readonly dejaInscrit = computed(() =>
+    this.reservations.dejaReserve(Number(this.id())),
+  );
 }

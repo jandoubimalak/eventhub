@@ -19,6 +19,8 @@
     <p><strong>Événement terminé</strong></p>
   } @else if (restantes() === 0) {
     <p><strong>Événement complet</strong></p>
+    } @else if (dejaInscrit()) {
+    <p><strong>Vous êtes déjà inscrit</strong></p>
   } @else {
     <a [routerLink]="['/evenements', e.id, 'reserver']">Réserver</a>
   }

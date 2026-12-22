@@ -1,0 +1,13 @@
+.erreur {
+  color: #dc2626;
+  margin: 4px 0;
+}
+.succes {
+  color: #16a34a;
+}
+form div {
+  margin-bottom: 12px;
+}
+label {
+  display: block;
+}
