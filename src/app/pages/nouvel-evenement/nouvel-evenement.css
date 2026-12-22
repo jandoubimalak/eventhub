@@ -1,0 +1,10 @@
+.erreur {
+  color: #dc2626;
+  margin: 4px 0;
+}
+form div {
+  margin-bottom: 12px;
+}
+label {
+  display: block;
+}
