@@ -21,6 +21,16 @@ export class Liste {
   protected readonly categorie = signal<Categorie | 'toutes'>('toutes');
   protected readonly tri = signal<CritereTri>('date-asc');
 
+  protected changerCategorie(evenement: Event): void {
+    const valeur = (evenement.target as HTMLSelectElement).value;
+    this.categorie.set(valeur as Categorie | 'toutes');
+  }
+
+  protected changerTri(evenement: Event): void {
+    const valeur = (evenement.target as HTMLSelectElement).value;
+    this.tri.set(valeur as CritereTri);
+  }
+
   protected ajouterFavori(e: Evenement): void {
     this.nbFavoris.update((n) => n + 1);
   }
