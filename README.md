@@ -1,59 +1,55 @@
-# Eventhub
+# EventHub
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Plateforme de gestion et de réservation des événements des clubs étudiants.
+Mini-projet Angular 22 — ISET Radès — 2026-2027.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lancer le projet
 
 ```bash
-ng generate component component-name
+npm install
+ng serve --open
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+L'application s'ouvre sur http://localhost:4200.
 
-```bash
-ng generate --help
-```
+## Comptes de démonstration
 
-## Building
+| E-mail | Mot de passe | Rôle |
+|---|---|---|
+| etudiant@iset.tn | etudiant123 | étudiant |
+| club@iset.tn | club123 | organisateur |
 
-To build the project run:
+L'authentification est simulée côté client : elle ne protège pas de vraies données.
+Les données sont en mémoire : actualiser la page les remet à zéro.
 
-```bash
-ng build
-```
+## Exigences réalisées
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Exigence | État |
+|---|---|
+| EF-01 Structure (en-tête, router-outlet, pied de page en `@defer`) | Réalisée |
+| EF-02 Liste des événements (cartes, `@for`, `@switch`, favoris) | Réalisée |
+| EF-03 Recherche, filtre, tri et 3 pipes | Réalisée |
+| EF-04 Détail d'un événement | Réalisée |
+| EF-05 Connexion et guards | Réalisée |
+| EF-06 Réservation de places | Réalisée |
+| EF-07 Mes réservations | Réalisée |
+| EF-08 Création d'un événement | Réalisée |
+| EF-09 Page introuvable | Réalisée |
 
-## Running unit tests
+## Bonus
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Interface responsive en CSS écrit à la main.
 
-```bash
-ng test
-```
+## Captures d'écran
 
-## Running end-to-end tests
+![Liste](docs/liste.png)
+![Détail](docs/detail.png)
+![Réservation](docs/reservation.png)
+![Création](docs/creation.png)
 
-For end-to-end (e2e) testing, run:
+## Difficultés rencontrées
 
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Des erreurs de compilation dues à des oublis (un import, un fichier, une méthode de service) : je les ai résolues en lisant le message d'erreur du terminal.
+- Comprendre comment le validateur `placesDisponibles` connaît les places restantes : il est créé avec ce nombre en paramètre.
+- Comprendre pourquoi le compteur de l'en-tête se met à jour : tous les composants lisent les mêmes signals dans un service partagé.
+- Les pipes purs, et pourquoi il faut copier le tableau avant de le trier.
