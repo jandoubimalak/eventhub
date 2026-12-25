@@ -1,9 +1,9 @@
-import { Service, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Reservation } from '../modeles/reservation';
 import { Evenements } from './evenements';
 import { Session } from './session';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Reservations {
   private readonly evenements = inject(Evenements);
   private readonly session = inject(Session);

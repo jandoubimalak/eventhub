@@ -1,4 +1,4 @@
-import { Service, computed, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { Utilisateur } from '../modeles/utilisateur';
 
 interface Compte extends Utilisateur {
@@ -10,7 +10,7 @@ const COMPTES: Compte[] = [
   { email: 'club@iset.tn', motDePasse: 'club123', nom: 'Club ISET', role: 'organisateur' },
 ];
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Session {
   private readonly _utilisateur = signal<Utilisateur | null>(null);
 
